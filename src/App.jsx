@@ -4,11 +4,15 @@ import viteLogo from "/vite.svg";
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [username,Setusername] = useState('')
+
   const submitHandler = (e)=>{
     e.preventDefault()
-    console.log('submitted')
+    console.log("Submitted")
+    console.log(username)
+    Setusername('')
   }
+  
 
   return (
     <div>
@@ -16,6 +20,10 @@ function App() {
         submitHandler(e)
       }}>
         <input
+          value={username}
+          onChange={(e)=>{
+            Setusername(e.target.value)
+          }}
           className="px-4 py-3 bg-white m-5"
           type="text"
           placeholder="enter your name"
